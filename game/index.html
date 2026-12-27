@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanction, the demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="img/mapc.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<div id="bars"><i></i><i></i></div>
+<div id="place"><b></b><span></span></div>
+<div id="obj"><b></b><span></span><u><i></i></u></div>
+<div id="tip"></div>
+<div id="hold"><b>Weapons hold</b><span>Trainer interlock locked by Command</span></div>
+<div id="order"></div>
+<div id="toast" role="status"></div>
+<div id="saved" role="status"></div>
+<div id="strike"><em>Strike detected</em><b>30.0</b><span></span></div>
+<div id="alert">Missile alert</div>
+<div id="border"><span>You are crossing the border</span><b>5</b></div>
+<div id="sub" class="sub"></div>
+<div id="bigstamp"></div>
+<div id="title"><b>Sanction</b></div>
+
+<div id="range"></div>
+<div id="devhint"></div>
+<div id="skip"></div>
+
+<div id="touch">
+  <div id="pad"><i></i></div>
+  <div class="thr"><button data-a="thrUp">+</button><button data-a="brake">&minus;</button></div>
+  <div class="act"><button data-a="gun">Gun</button><button data-a="missile">Msl</button><button data-a="flare">Flare</button><button data-a="next">Tgt</button><button data-a="weapon">Wpn</button><button data-a="view">View</button></div>
+  <button id="tp" data-a="pause" aria-label="Pause">II</button>
+</div>
+
+<div id="slides"><canvas></canvas></div>
+<main id="screen"></main>
+
+<div id="load" class="on"><div class="chart"><div><img src="img/mapc.jpg" alt=""><svg viewBox="0 0 2400 1440" aria-hidden="true"></svg></div></div>
+  <section class="paper form"><h1>Sanction</h1><h2>Request to fly</h2><dl><dt>Flight</dt><dd class="fl">Gannet Flight</dd><dt>From</dt><dd class="fr">Gull Reach</dd><dt>To</dt><dd class="to">Ruhl Gap</dd></dl><h3>Before take-off</h3><ol></ol><p class="st" role="status">Reading the request</p><i class="gr">Granted</i></section>
+  <p class="tip"></p></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><filter id="worn" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 5 0 0 -.9" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.6"/><feComposite in="d" operator="in"/></filter></svg>
+<script>
+// One file holds the whole game. If it does not arrive it is asked for again, and if that does not help the page says what is wrong
+(() => {
+  const L = document.querySelector('#load'), P = L.querySelector('p.st'), B = document.createElement('button'), began = () => L.querySelector('ol li'), say = (t, bad) => { if (began()) return; P.textContent = t; L.className = bad ? 'on bad' : 'on wait'; if (bad && !B.isConnected) P.after(B); };
+  B.type = 'button'; B.className = 'again'; B.textContent = 'Try again'; B.onclick = () => location.reload();
+  const gl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } }; let err = '', arrived = false;
+  addEventListener('error', e => { if (e.message && !began()) err = e.message + ' ' + String(e.filename || '').split('/').pop() + ':' + e.lineno; });
+  const get = (src, mod) => new Promise((ok, no) => { const s = document.createElement('script'); if (mod) s.type = 'module'; s.src = src; s.onload = () => { arrived = true; ok(); }; s.onerror = () => no(); document.body.append(s); });
+  setTimeout(() => { if (!arrived) say('Still loading the game. This can take a minute the first time.'); }, 7000);
+  (async () => {
+    for (const [f, m] of [['js/sanction.js']]) { try { await get(f, m); break; } catch { await new Promise(r => setTimeout(r, 1200)); } }
+    await new Promise(r => setTimeout(r, 400)); if (began()) return;
+    say(!gl() ? 'This browser has 3D graphics (WebGL 2) switched off. Turn on hardware acceleration in its settings, then try again.' : arrived ? 'The game stopped while starting: ' + (err || 'unknown reason') : 'A game file is missing. Unpack the whole zip again, then start the game from there.', true);
+  })();
+})();
+</script>
+</body>
+</html>

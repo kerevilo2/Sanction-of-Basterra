@@ -1,0 +1,16 @@
+{
+  "name": "sanction-demo",
+  "productName": "Sanction Demo",
+  "version": "1.33.0",
+  "description": "Sanction, the demo: an arcade air combat game. Missions 1 to 5.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "windows": "electron-packager . \"Sanction Demo\" --platform=win32 --arch=x64 --out=build --overwrite --asar --icon=icon.ico"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "@electron/packager": "20.3.1"
+  }
+}
