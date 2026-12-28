@@ -29,6 +29,8 @@ A mouse and a real graphics card are recommended. A controller works too. If it 
 
 Extras, Reading the HUD explains everything on the screen.
 
+Settings also has bigger subtitles, keys you press once instead of holding, field of view, a frame rate limit, and a page where every controller button can be moved.
+
 Under Settings, Picture you choose between a window, borderless and full screen. **Play in the browser** opens the game in your own browser instead, with your progress. It still comes from the program on your computer, so leave that open while you play.
 
 Your progress is saved on your own computer, in `%APPDATA%\Sanction Demo`.

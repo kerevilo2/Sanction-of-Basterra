@@ -24,6 +24,7 @@ function open() {
   win = new BrowserWindow({ ...(state.at ? fit(state.at.width, state.at.height) : fit(Math.round(k), Math.round(k * 9 / 16))), minWidth: 960, minHeight: 540, show: false, backgroundColor: '#24395f', fullscreen: state.mode !== 'window', autoHideMenuBar: true, title: 'Sanction', icon: path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false, spellcheck: false } });
   win.setMenu(null); win.once('ready-to-show', () => { calm = Date.now() + 2500; win.show(); }); win.on('closed', () => { win = null; });
   win.on('close', () => { if (state.mode === 'window' && !waiting && !win.isMinimized() && !win.isFullScreen()) { const b = win.getNormalBounds(); state.at = { width: b.width, height: b.height }; store('window.json', state); } });
+  win.on('focus', () => win.webContents.send('focus', true)); win.on('blur', () => win.webContents.send('focus', false));
   win.on('blur', () => { if (state.mode === 'full' && !waiting && Date.now() > calm) setTimeout(() => { if (win && !win.isFocused() && state.mode === 'full' && !waiting) win.minimize(); }, 120); });
   win.on('restore', () => { calm = Date.now() + 1000; if (state.mode !== 'window' && !waiting) win.setFullScreen(true); });
   // F11 and Alt+Enter change between the window and the last way of filling the screen. Everything else belongs to the game
