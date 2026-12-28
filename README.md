@@ -25,9 +25,11 @@ A mouse and a real graphics card are recommended. A controller works too. If it 
 | F | Flares |
 | V | Look at the target |
 | Esc | Pause |
-| F11 or Alt+Enter | Full screen or window |
+| F11 or Alt+Enter | Window or the whole screen |
 
 Extras, Reading the HUD explains everything on the screen.
+
+Under Settings, Picture you choose between a window, borderless and full screen. **Play in the browser** opens the game in your own browser instead, with your progress. It still comes from the program on your computer, so leave that open while you play.
 
 Your progress is saved on your own computer, in `%APPDATA%\Sanction Demo`.
 
