@@ -29,11 +29,20 @@ A mouse and a real graphics card are recommended. A controller works too. If it 
 
 Extras, Reading the HUD explains everything on the screen.
 
-Settings also has bigger subtitles, keys you press once instead of holding, field of view, a frame rate limit, and a page where every controller button can be moved.
+Settings also has smaller and bigger subtitles, clear, tinted or solid cockpit glass, keys you press once instead of holding, field of view, a frame rate limit, and a page where every controller button can be moved.
 
 Under Settings, Picture you choose between a window, borderless and full screen. **Play in the browser** opens the game in your own browser instead, with your progress. It still comes from the program on your computer, so leave that open while you play.
 
 Your progress is saved on your own computer, in `%APPDATA%\Sanction Demo`.
+
+## Changes
+
+**Demo 1, 29 December** (version 1.41.0)
+
+- Missions 1 to 5
+- The aircraft tree, up to the fourth jet of each line
+- Free flight after mission 5
+- Runs without a browser and without internet
 
 ## Run it from this repository
 
@@ -51,6 +60,6 @@ npm start
 
 ## Other people's work in it
 
-- [three.js](https://threejs.org), MIT licence
-- [Electron](https://www.electronjs.org), MIT licence
+- [three.js](https://threejs.org), MIT license
+- [Electron](https://www.electronjs.org), MIT license
 - Fonts: Saira, Saira Condensed, Saira Stencil One, Caveat and Courier Prime, SIL Open Font License

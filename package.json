@@ -1,7 +1,7 @@
 {
   "name": "sanction-demo",
   "productName": "Sanction Demo",
-  "version": "1.38.0",
+  "version": "1.41.0",
   "description": "Sanction, the demo: an arcade air combat game. Missions 1 to 5.",
   "main": "main.js",
   "private": true,

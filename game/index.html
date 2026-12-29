@@ -40,7 +40,7 @@
 <div id="slides"><canvas></canvas></div>
 <main id="screen"></main>
 
-<div id="load" class="on"><div class="chart"><div><img src="img/mapc.jpg" alt=""><svg viewBox="0 0 2400 1440" aria-hidden="true"></svg></div></div>
+<div id="load" class="on post"><div class="mail"><img class="dk" src="img/desk.jpg" alt=""><div class="en bk"></div><div class="ph"><canvas></canvas></div><div class="en pk"><i></i></div><div class="en fl"><i></i></div><div class="en ft"></div><div class="lt"></div><p class="st" role="status"></p></div><div class="chart"><div><img src="img/mapc.jpg" alt=""><svg viewBox="0 0 2400 1440" aria-hidden="true"></svg></div></div>
   <section class="paper form"><h1>Sanction</h1><h2>Request to fly</h2><dl><dt>Flight</dt><dd class="fl">Gannet Flight</dd><dt>From</dt><dd class="fr">Gull Reach</dd><dt>To</dt><dd class="to">Ruhl Gap</dd></dl><h3>Before take-off</h3><ol></ol><p class="st" role="status">Reading the request</p><i class="stslot">Stamp here</i><i class="gr">Granted</i></section>
   <p class="tip"></p></div>
 
@@ -48,7 +48,7 @@
 <script>
 // One file holds the whole game. If it does not arrive it is asked for again, and if that does not help the page says what is wrong
 (() => {
-  const L = document.querySelector('#load'), P = L.querySelector('p.st'), B = document.createElement('button'), began = () => L.querySelector('ol li'), say = (t, bad) => { if (began()) return; P.textContent = t; L.className = bad ? 'on bad' : 'on wait'; if (bad && !B.isConnected) P.after(B); };
+  const L = document.querySelector('#load'), P = L.querySelector('.form p.st'), M = L.querySelector('.mail p.st'), B = document.createElement('button'), began = () => window.__begun, say = (t, bad) => { if (began()) return; P.textContent = M.textContent = t; L.className = bad ? 'on bad' : 'on post'; if (bad && !B.isConnected) P.after(B); };
   B.type = 'button'; B.className = 'again'; B.textContent = 'Try again'; B.onclick = () => location.reload();
   const gl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } }; let err = '', arrived = false;
   addEventListener('error', e => { if (e.message && !began()) err = e.message + ' ' + String(e.filename || '').split('/').pop() + ':' + e.lineno; });
