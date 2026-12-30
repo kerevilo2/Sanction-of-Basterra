@@ -2,7 +2,7 @@
 
 An arcade air combat game for Windows. You fly for Gannet Flight, the smallest flight the Navy of Orsenne has, along a border that nobody is supposed to cross.
 
-The demo has missions 1 to 5, the first four jets of every line, and free flight once you have finished mission 5.
+The demo has missions 1 to 5, eleven jets (the first ones of every line in the aircraft tree), and free flight once you have finished mission 5.
 
 ## Play
 
@@ -37,10 +37,10 @@ Your progress is saved on your own computer, in `%APPDATA%\Sanction Demo`.
 
 ## Changes
 
-**Demo 1, 29 December** (version 1.41.0)
+**Demo 1, 30 December** (version 1.41.1)
 
 - Missions 1 to 5
-- The aircraft tree, up to the fourth jet of each line
+- The aircraft tree, with the first jets of every line
 - Free flight after mission 5
 - Runs without a browser and without internet
 
